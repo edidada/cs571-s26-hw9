@@ -125,3 +125,6 @@ In addition to your code, **you will also need to submit a video recording of yo
  11. Continue as a guest.
  12. Visit a chatroom.
  13. Return to signup.
+
+### Done! 🥳
+Congrats! Add, commit, and push your files to GitHub Classroom. Then, embed your recording in the Canvas assignment.
