@@ -1,0 +1,44 @@
+name: CS571 HW9 Android verification
+on:
+  push:
+    branches: [edidada/cs571-hw9]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Original dependencies and production Android export
+        run: |
+          npm ci
+          mkdir -p output/android
+          npx expo export --platform android --output-dir /tmp/hw9-production 2>&1 | tee output/android/production-export.log
+          curl --fail --location --retry 3 https://github.com/expo/expo-go-releases/releases/download/Expo-Go-54.0.8/Expo-Go-54.0.8.apk -o /tmp/expo-go.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Native Android flow with explicit API fixture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          ram-size: 4096M
+          heap-size: 512M
+          disable-animations: true
+          script: bash validation/run-android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hw9-android-evidence
+          path: output/android/
