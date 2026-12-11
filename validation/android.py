@@ -96,7 +96,11 @@ def drawer(label):
 
 def restart():
     adb('shell','am','force-stop','host.exp.exponent')
-    adb('shell','am','start','-a','android.intent.action.VIEW','-d','exp://127.0.0.1:8081')
+    time.sleep(2)
+    adb('shell','am','start','-W','-a','android.intent.action.VIEW','-d','exp://127.0.0.1:8081')
+    time.sleep(3)
+    # Expo's cold LauncherActivity can consume the first VIEW before experience startup.
+    adb('shell','am','start','-W','-a','android.intent.action.VIEW','-d','exp://127.0.0.1:8081')
 
 
 def credentials(username='fixture', pin='1234567', registering=False):
