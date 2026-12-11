@@ -6,7 +6,7 @@ function BadgerConversionScreen(props) {
         <Text style={{fontSize: 24, marginTop: -100}}>Ready to signup?</Text>
         <Text>Join BadgerChat to be able to make posts!</Text>
         <Text/>
-        <Button title="Signup!" color="darkred" onPress={() => Alert.alert("Hmmm...", "This should do something!")}/>
+        <Button title="Signup!" color="darkred" onPress={props.onSignup}/>
 
     </View>
 }
