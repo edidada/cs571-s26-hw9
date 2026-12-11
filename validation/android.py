@@ -89,7 +89,7 @@ def input_value(label, value):
 
 
 def drawer(label):
-    tap('Open navigation menu')
+    tap('Show navigation menu')
     time.sleep(1)
     candidates = [n for n in nodes() if label.lower() in (n.get('text','')+' '+n.get('content-desc','')).lower() and n.get('clickable') == 'true']
     assert candidates, ('drawer item missing', label)
