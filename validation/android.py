@@ -89,9 +89,14 @@ def input_value(label, value):
 
 
 def drawer(label):
-    adb('shell','input','swipe','0','700','850','700','450')
+    tap('Open navigation menu')
     time.sleep(1)
-    tap(label)
+    candidates = [n for n in nodes() if label.lower() in (n.get('text','')+' '+n.get('content-desc','')).lower() and n.get('clickable') == 'true']
+    assert candidates, ('drawer item missing', label)
+    node = candidates[-1]
+    x1,y1,x2,y2=map(int,re.findall(r'\d+',node.get('bounds')))
+    adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+    time.sleep(1)
 
 
 def restart():
