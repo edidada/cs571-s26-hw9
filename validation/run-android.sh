@@ -14,7 +14,9 @@ done
 curl --fail --silent http://127.0.0.1:8081/status | grep -q packager-status:running
 adb install /tmp/expo-go.apk
 adb reverse tcp:8081 tcp:8081
-adb shell am start -a android.intent.action.VIEW -d exp://127.0.0.1:8081
+adb shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8081
+sleep 3
+adb shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8081
 (for part in 1 2 3; do adb shell screenrecord --size 540x960 --time-limit 180 /sdcard/hw9-demo-$part.mp4; done) &
 record_pid=$!
 python validation/android.py 2>&1 | tee output/android/checks.log
